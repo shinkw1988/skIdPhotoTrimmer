@@ -14,8 +14,8 @@ const PRESETS = {
     filename: 'id_photo_resume_3x4'
   },
   passport: {
-    name: 'パスポート・マイナンバー',
-    label: 'パスポート・マイナ 35×45mm (7:9)',
+    name: 'パスポート（マイナカード）',
+    label: 'パスポート（マイナカード） 35×45mm (7:9)',
     ratioW: 35,
     ratioH: 45,
     highWidth: 1050,

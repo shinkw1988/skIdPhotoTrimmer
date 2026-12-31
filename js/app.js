@@ -32,6 +32,7 @@ const ctx = editorCanvas.getContext('2d');
 const guideOverlay = document.getElementById('guideOverlay');
 const emptyPrompt = document.getElementById('emptyPrompt');
 const toggleGuideBtn = document.getElementById('toggleGuideBtn');
+const clearImageBtn = document.getElementById('clearImageBtn');
 const currentSizeBadge = document.getElementById('currentSizeBadge');
 const presetBtns = document.querySelectorAll('.preset-btn');
 
@@ -311,8 +312,10 @@ function loadImageFile(file) {
       canvasWrapper.classList.add('canvas-grab');
       uploadBtnText.textContent = '別の画像に変更';
       downloadBtn.disabled = false;
+      clearImageBtn.disabled = false;
 
       resetTransform();
+      resetFilters();
       updateFilenamePreview();
       scheduleSizeComparisonUpdate(0);
       showToast('画像を読み込みました。ドラッグして顔の位置を調整してください。');
@@ -328,6 +331,29 @@ function loadImageFile(file) {
 // =========================================================================
 // リセット系
 // =========================================================================
+function clearImage() {
+  if (!state.image) return;
+
+  clearTimeout(sizeCalcTimer);
+  state.image = null;
+  state.originalName = '';
+  state.originalBytes = 0;
+  state.isDragging = false;
+  fileInput.value = '';
+
+  emptyPrompt.classList.remove('hidden');
+  canvasWrapper.classList.remove('canvas-grab');
+  uploadBtnText.textContent = '画像を選択';
+  downloadBtn.disabled = true;
+  clearImageBtn.disabled = true;
+
+  resetTransform();
+  resetFilters();
+  updateFilenamePreview();
+  scheduleSizeComparisonUpdate(0);
+  showToast('画像をクリアしました。');
+}
+
 function resetTransform() {
   recalcBaseScale();
   state.offsetX = 0;
@@ -482,6 +508,8 @@ resetFilterBtn.addEventListener('click', () => {
   resetFilters();
   if (state.image) showToast('色調補正をリセットしました。');
 });
+
+clearImageBtn.addEventListener('click', clearImage);
 
 formatSelect.addEventListener('change', () => {
   updateFilenamePreview();
